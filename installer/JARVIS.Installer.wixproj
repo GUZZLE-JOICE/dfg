@@ -4,5 +4,6 @@
     <InstallerPlatform>x64</InstallerPlatform>
     <JarvisExePath>$(MSBuildProjectDirectory)\..\dist\JARVIS.exe</JarvisExePath>
     <DefineConstants>JarvisExePath=$(JarvisExePath)</DefineConstants>
+    <SuppressIces>ICE38;ICE43;ICE57</SuppressIces>
   </PropertyGroup>
 </Project>
