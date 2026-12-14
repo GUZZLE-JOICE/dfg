@@ -3,7 +3,7 @@
   <Package
       Name="J.A.R.V.I.S."
       Manufacturer="JARVIS"
-      Version="4.3.2"
+      Version="4.3.3"
       UpgradeCode="{2D2E5B70-0A12-47EC-A596-69CA7479C7B8}"
       Scope="perMachine">
 
@@ -13,32 +13,20 @@
     <StandardDirectory Id="ProgramFiles64Folder">
       <Directory Id="INSTALLFOLDER" Name="JARVIS">
         <Component Id="MainApplication" Guid="*">
-          <File Id="JarvisExe" Source="$(JarvisExePath)" Name="JARVIS.exe" KeyPath="yes" />
+          <File Id="JarvisExe" Source="$(JarvisExePath)" Name="JARVIS.exe" KeyPath="yes">
+            <Shortcut Id="JarvisStartMenuShortcut" Directory="ProgramMenuFolder" Name="J.A.R.V.I.S."
+                      Description="Open J.A.R.V.I.S." WorkingDirectory="INSTALLFOLDER" Advertise="no" />
+            <Shortcut Id="JarvisDesktopShortcut" Directory="DesktopFolder" Name="J.A.R.V.I.S."
+                      Description="Open J.A.R.V.I.S." WorkingDirectory="INSTALLFOLDER" Advertise="no" />
+          </File>
         </Component>
       </Directory>
     </StandardDirectory>
-
-    <!-- 4.3: plain (non-advertised) shortcuts. Advertised ones made Windows
-         Installer run a "configuring J.A.R.V.I.S." repair check on every launch. -->
-    <StandardDirectory Id="ProgramMenuFolder">
-      <Component Id="StartMenuShortcut" Guid="{6B0F3C2E-8F41-4C5D-9A77-2E4B1D9C3A51}">
-        <Shortcut Id="JarvisStartMenuShortcut" Name="J.A.R.V.I.S." Description="Open J.A.R.V.I.S."
-                  Target="[INSTALLFOLDER]JARVIS.exe" WorkingDirectory="INSTALLFOLDER" />
-        <RegistryValue Root="HKLM" Key="Software\JARVIS" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
-      </Component>
-    </StandardDirectory>
-    <StandardDirectory Id="DesktopFolder">
-      <Component Id="DesktopShortcut" Guid="{C3E1A9D4-5B27-4F08-8E6A-91D2F47B0C63}">
-        <Shortcut Id="JarvisDesktopShortcut" Name="J.A.R.V.I.S." Description="Open J.A.R.V.I.S."
-                  Target="[INSTALLFOLDER]JARVIS.exe" WorkingDirectory="INSTALLFOLDER" />
-        <RegistryValue Root="HKLM" Key="Software\JARVIS" Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes" />
-      </Component>
-    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+    <StandardDirectory Id="DesktopFolder" />
 
     <Feature Id="MainFeature" Title="J.A.R.V.I.S." Level="1">
       <ComponentRef Id="MainApplication" />
-      <ComponentRef Id="StartMenuShortcut" />
-      <ComponentRef Id="DesktopShortcut" />
     </Feature>
   </Package>
 </Wix>
